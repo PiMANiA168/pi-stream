@@ -52,6 +52,16 @@ $ cat pi.txt
 億桁級の記録計算向けではない。あくまで
 「桁を流しながらファイルに落とす」仕組みの小さな実装。
 
+## コンテナイメージ (GHCR)
+
+```bash
+docker run --rm ghcr.io/pimania168/pi-stream:latest          # 小数点以下1000桁を標準出力へ
+docker run --rm ghcr.io/pimania168/pi-stream:latest -n 100 -o -
+docker run --rm -v "$PWD:/out" ghcr.io/pimania168/pi-stream:latest -n 10000 -o /out/pi.txt
+```
+
+イメージはタグ `v*` のpush、または Actions の `publish-ghcr` ワークフローの手動実行で公開される。
+
 ## テスト
 
 ```bash
