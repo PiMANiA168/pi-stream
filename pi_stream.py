@@ -20,6 +20,8 @@
 import argparse
 import sys
 
+__version__ = "0.1.0"
+
 
 def pi_digits():
     """円周率の桁を先頭から1桁ずつ生成するジェネレータ。
@@ -106,6 +108,9 @@ def main(argv=None):
     parser.add_argument(
         "-q", "--quiet", action="store_true",
         help="ダンプごとの進捗表示を止める",
+    )
+    parser.add_argument(
+        "--version", action="version", version=f"pi-stream {__version__}",
     )
     args = parser.parse_args(argv)
 
